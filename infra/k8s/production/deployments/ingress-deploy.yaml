@@ -1,0 +1,81 @@
+
+# awtu prod http
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ingress-route-zona-portatil-prod-http
+  namespace: ingress
+spec:
+  entryPoints:
+    - web
+  routes:
+  - match: Host(`picking.zonaportatil.cl`) && PathPrefix(`/graphql`)
+    middlewares:
+    - name: redirectionhttps
+    kind: Rule
+    priority: 30
+    services:
+    - name: backend-zona-portatil-prod-service
+      port: 80
+      namespace: zona-portatil
+  - match: Host(`picking.zonaportatil.cl`) && PathPrefix(`/api`)
+    middlewares:
+    - name: redirectionhttps
+    kind: Rule
+    priority: 20
+    services:
+    - name: backend-zona-portatil-prod-service
+      port: 80
+      namespace: zona-portatil
+  - match: Host(`picking.zonaportatil.cl`)
+    middlewares:
+    - name: redirectionhttps
+    kind: Rule
+    priority: 10
+    services:
+    - name: frontend-zona-portatil-prod-service
+      port: 80
+      namespace: zona-portatil
+---
+
+
+# https
+
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ingress-route-zona-portatil-prod-https
+  namespace: ingress
+spec:
+  entryPoints:
+    - websecure
+  routes:
+  - match: Host(`picking.zonaportatil.cl`) && PathPrefix(`/graphql`)
+    middlewares:
+    - name: redirectionhttps
+    kind: Rule
+    priority: 30
+    services:
+    - name: backend-zona-portatil-prod-service
+      port: 80
+      namespace: zona-portatil
+  - match: Host(`picking.zonaportatil.cl`) && PathPrefix(`/api`)
+    middlewares:
+    - name: redirectionhttps
+    kind: Rule
+    priority: 30
+    services:
+    - name: backend-zona-portatil-prod-service
+      port: 80
+      namespace: zona-portatil
+  - match: Host(`picking.zonaportatil.cl`)
+    middlewares:
+    - name: redirectionhttps
+    kind: Rule
+    priority: 10
+    services:
+    - name: frontend-zona-portatil-prod-service
+      port: 80
+      namespace: zona-portatil
+  tls:
+    certResolver: myresolver

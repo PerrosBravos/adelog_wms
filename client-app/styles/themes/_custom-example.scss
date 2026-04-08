@@ -1,0 +1,26 @@
+// =============================================================================
+// CUSTOM THEME EXAMPLE
+// =============================================================================
+// This file demonstrates how to create a custom theme for a specific client
+// Simply override the CSS variables in :root to change the entire appearance
+
+:root {
+  // Example: Purple & Pink Theme (Company A)
+  --color-primary: #8B5CF6;
+  --color-primary-dark: #6D28D9;
+  --color-primary-light: #A78BFA;
+  --color-primary-lighter: #DDD6FE;
+  
+  --color-secondary: #EC4899;
+  --color-secondary-dark: #BE185D;
+  --color-secondary-light: #FBCFE8;
+  
+  // Optional: Override other variables
+  // --border-radius-md: 0.25rem; // More squared corners
+  // --font-family-base: 'Roboto', sans-serif; // Different font
+}
+
+// You can also add client-specific styles here
+// .sidebar {
+//   // Client-specific sidebar customizations
+// }

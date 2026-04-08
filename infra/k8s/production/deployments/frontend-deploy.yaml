@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-zona-portatil-prod-deployment
+  namespace: zona-portatil
+  labels:
+    app: frontend-zona-portatil-prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-zona-portatil-prod
+  template:
+    metadata:
+      labels:
+        app: frontend-zona-portatil-prod
+    spec:
+      imagePullSecrets:
+      - name: dockerhub-secret
+      containers:
+      - name: frontend-zona-portatil-prod
+        image: proactivess/frontend-zona-portatil-prod:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+        resources:
+          requests:
+            memory: "200Mi"
+            cpu: "200m"
+          limits:
+            memory: "500Mi"
+            cpu: "450m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-zona-portatil-prod-service
+  namespace: zona-portatil
+spec:
+  selector:
+    app: frontend-zona-portatil-prod
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000

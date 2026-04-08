@@ -1,0 +1,81 @@
+
+# awtu prod http
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ingress-route-zona-portatil-dev-http
+  namespace: ingress
+spec:
+  entryPoints:
+    - web
+  routes:
+  - match: Host(`picking.cloudcapsuleapps.com`) && PathPrefix(`/graphql`) || Host(`www.picking.cloudcapsuleapps.com`) && PathPrefix(`/graphql`)
+    # middlewares:
+    # - name: redirectionhttps
+    kind: Rule
+    priority: 30
+    services:
+    - name: backend-zona-portatil-dev-service
+      port: 80
+      namespace: default
+  - match: Host(`picking.cloudcapsuleapps.com`) && PathPrefix(`/api`) || Host(`www.picking.cloudcapsuleapps.com`) && PathPrefix(`/api`)
+    # middlewares:
+    # - name: redirectionhttps
+    kind: Rule
+    priority: 20
+    services:
+    - name: backend-zona-portatil-dev-service
+      port: 80
+      namespace: default
+  - match: Host(`picking.cloudcapsuleapps.com`) || Host(`www.picking.cloudcapsuleapps.com`)
+    # middlewares:
+    # - name: redirectionhttps
+    kind: Rule
+    priority: 10
+    services:
+    - name: frontend-zona-portatil-dev-service
+      port: 80
+      namespace: default
+##---
+
+
+# https
+
+# apiVersion: traefik.containo.us/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: ingress-route-zona-portatil-dev-https
+#   namespace: ingress
+# spec:
+#   entryPoints:
+#     - websecure
+#   routes:
+#   - match: Host(`picking.cloudcapsuleapps.com`) && PathPrefix(`/graphql`) || Host(`www.picking.cloudcapsuleapps.com`) && PathPrefix(`/graphql`)
+#     middlewares:
+#     - name: redirectionhttps
+#     kind: Rule
+#     priority: 30
+#     services:
+#     - name: backend-zona-portatil-dev-service
+#       port: 80
+#       namespace: default
+#   - match: Host(`picking.cloudcapsuleapps.com`) && PathPrefix(`/api`) || Host(`www.picking.cloudcapsuleapps.com`) && PathPrefix(`/api`)
+#     middlewares:
+#     - name: redirectionhttps
+#     kind: Rule
+#     priority: 30
+#     services:
+#     - name: backend-zona-portatil-dev-service
+#       port: 80
+#       namespace: default
+#   - match: Host(`picking.cloudcapsuleapps.com`) || Host(`www.picking.cloudcapsuleapps.com`)
+#     middlewares:
+#     - name: redirectionhttps
+#     kind: Rule
+#     priority: 10
+#     services:
+#     - name: frontend-zona-portatil-dev-service
+#       port: 80
+#       namespace: default
+#   tls:
+#     certResolver: myresolver

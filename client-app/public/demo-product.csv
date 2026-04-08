@@ -1,0 +1,3 @@
+sku,titulo,descripcion,sku kame,categoria,codigo de barras obligatorio,altura,longitud,ancho,peso,tipo producto,lote altura,lote longitud,lote ancho,lote peso
+sku1,producto sku titulo 1,descripcion sku1,Sku-kame-323,electrónicos,si,1000,1000,100,10,unitario,,,,
+sku2,producto sku titulo 2,,Sku-kame-323,ropa,no,,,,,lote,1000,1000,100,10

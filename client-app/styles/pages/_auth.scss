@@ -1,0 +1,118 @@
+// =============================================================================
+// AUTHENTICATION PAGES (Login, Register, Recover)
+// Minimal Corporate Design
+// =============================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  background-color: var(--color-gray-50);
+  overflow: hidden;
+}
+
+// Left Side - Minimal Branding
+.auth-sidebar {
+  display: none; // Hidden on mobile
+  
+  @media (min-width: $breakpoint-lg) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    background-color: var(--color-white);
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+    border-right: 1px solid var(--color-gray-200);
+  }
+
+  &__content {
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+
+  &__logo {
+    width: 200px;
+    margin: 0 auto var(--spacing-2xl);
+    
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      // Logo keeps original colors - no filter
+    }
+  }
+
+  &__title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-gray-900);
+    letter-spacing: -0.025em;
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-600);
+    line-height: 1.6;
+    font-weight: var(--font-weight-normal);
+  }
+}
+
+// Right Side - Login Form
+.auth-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  background-color: var(--color-gray-50);
+  
+  &__wrapper {
+    width: 100%;
+    max-width: 420px;
+    background: var(--color-white);
+    padding: var(--spacing-3xl) var(--spacing-2xl);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-gray-200);
+  }
+
+  &__header {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  &__welcome {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -0.025em;
+  }
+
+  &__instruction {
+    color: var(--color-gray-600);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0; // Remove gap, custom-input-group handles its own spacing
+  }
+
+  &__footer {
+    margin-top: var(--spacing-2xl);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--color-gray-200);
+    text-align: center;
+    color: var(--color-gray-500);
+    font-size: var(--font-size-xs);
+  }
+}

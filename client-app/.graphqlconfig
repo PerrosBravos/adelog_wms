@@ -1,0 +1,4 @@
+{
+  "name": "Nextjs Base",
+  "schemaPath": "graphql/graphql.schema.json"
+}

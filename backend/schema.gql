@@ -1,0 +1,1354 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""Warehouse"""
+type Warehouse {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  name: String!
+  code: String!
+  officeId: String!
+  warehouseType: WarehouseTypeEnum
+  productCount: Int
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+"""WarehouseTypeEnum enum type"""
+enum WarehouseTypeEnum {
+  SALES
+  RENT
+  MAINTENANCE
+}
+
+"""Product"""
+type Product {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  externalVariantId: String!
+  productTitle: String
+  category: String
+  externalProductId: String!
+  description: String
+  code: String!
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  productType: ProductTypeEnum!
+  barcodeMandatory: Boolean!
+  defaultBatchHeight: Float
+  defaultBatchLength: Float
+  defaultBatchWidth: Float
+  defaultBatchWeight: Float
+}
+
+"""ProductTypeEnum enum type"""
+enum ProductTypeEnum {
+  UNIT
+  BATCH
+}
+
+type Batch {
+  id: ID!
+  batchBarcode: String!
+  stockQty: Float!
+  stockBarCodes: [String!]!
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  createdAt: DateTime
+}
+
+"""Stock from a warehouse"""
+type Stock {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  alertStock: Float!
+  code: String!
+  qty: Float!
+  warehouseId: ID!
+  variantId: ID!
+  sku: String!
+  externalQuantityReserved: Float!
+  externalQuantityAvailable: Float!
+  externalQuantityLastUpdated: Float!
+  stockBarCodes: [String!]!
+  batches: [Batch!]!
+  productType: ProductTypeEnum!
+  barcodeMandatory: Boolean!
+  productInfo: Product
+}
+
+type ItemStockReception {
+  id: ID!
+  stockId: ID!
+  sku: String!
+  stockQty: Float!
+  isReadyToAddedProcess: Boolean!
+  stockBarcodes: [String!]!
+  batchBarcode: String
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  productType: ProductTypeEnum!
+}
+
+type StockReception {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  externalId: String
+  isReadyToAddToStockProcess: Boolean!
+  isProcessStarted: Boolean!
+  isStockAdded: Boolean!
+  stockAddedDate: DateTime
+  items: [ItemStockReception!]!
+  invoiceNumber: String
+  note: String
+  warehouseId: ID!
+  warehouse: Warehouse
+}
+
+type Items {
+  id: ID!
+  stockId: ID!
+  sku: String!
+  stockQty: Float!
+  isReadyToDiscountProcess: Boolean!
+  stockBarcodes: [String!]!
+  batchId: ID
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  productType: ProductTypeEnum!
+  barcodeMandatory: Boolean!
+  movementType: OutInvoiceMovementTypeEnum!
+}
+
+"""OutInvoiceMovementTypeEnum enum type"""
+enum OutInvoiceMovementTypeEnum {
+  OUT_STOCK
+  OUT_STOCK_BATCH
+  OUT_BATCH
+}
+
+type OutInvoice {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  externalId: String
+  isReadyToDiscountProcess: Boolean!
+  isProcessStarted: Boolean!
+  isStockDiscounted: Boolean!
+  stockDiscountedDate: DateTime
+  items: [Items!]!
+  warehouseId: ID!
+  note: String
+  warehouse: Warehouse
+}
+
+type StockHistory {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  productType: ProductTypeEnum!
+  qtyMovment: Float!
+  action: StockActionEnum!
+  qtyBefore: Float!
+  qtyAfter: Float!
+  barCodes: [String!]!
+  barCodesBefore: [String!]!
+  barCodesAfter: [String!]!
+  invoiceId: ID
+  warehouseOriginId: ID
+  warehouseDestinationId: ID
+  batchsBefore: [String!]!
+  batchsAfter: [String!]!
+}
+
+"""StockActionEnum enum type"""
+enum StockActionEnum {
+  IN
+  OUT
+}
+
+type ItemInInvoice {
+  stockId: ID!
+  sku: String!
+  qty: Float!
+  isReadyToAddedProcess: Boolean!
+  barCodes: [String!]!
+}
+
+type InInvoice {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  idBsale: String!
+  isReadyToAddToStockProcess: Boolean!
+  isProcessStarted: Boolean!
+  isStockAdded: Boolean!
+  stockAddedDate: DateTime
+  items: [ItemInInvoice!]!
+  invoiceNumber: String!
+  invoiceDocumentType: String!
+  urlPublicView: String!
+}
+
+type ItemStockMovement {
+  id: ID!
+  stockId: ID!
+  sku: String!
+  stockQty: Float!
+  isReadyToMoveStockProcess: Boolean!
+  stockBarcodes: [String!]!
+  batchIdOrigin: ID
+  batchIdDestination: ID
+  movementOperation: MovementOperationEnum!
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  productType: ProductTypeEnum!
+  barcodeMandatory: Boolean!
+}
+
+"""MovementOperationEnum enum type"""
+enum MovementOperationEnum {
+  MOVE_BATCH
+  MOVE_STOCKS
+  MOVE_STOCKS_BATCH
+}
+
+type StockMovement {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  isReadyToMoveStockProcess: Boolean!
+  isProcessStarted: Boolean!
+  isStockMoved: Boolean!
+  stockMovementDate: DateTime
+  items: [ItemStockMovement!]!
+  invoiceNumber: String
+  note: String
+  warehouseOriginId: ID!
+  warehouseDestinationId: ID!
+  warehouseOrigin: Warehouse
+  warehouseDestination: Warehouse
+}
+
+type Role {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  name: String!
+  code: String!
+  pages: [Pages!]!
+  modules: [Modules!]!
+  description: String
+  usersCount: Float
+}
+
+type Pages {
+  url: String!
+  page: PagesEnum!
+}
+
+"""PagesEnum enum type"""
+enum PagesEnum {
+  USER
+  PRODUCT
+  CONFIGURATION
+  GENERAL
+  STOCK
+}
+
+type Modules {
+  module: ModuleEnum!
+  permission: PermissionEnum!
+}
+
+"""ModuleEnum enum type"""
+enum ModuleEnum {
+  USER
+  PRODUCT
+  CONFIGURATION
+  STOCK
+  INVOICE
+}
+
+"""PermissionEnum enum type"""
+enum PermissionEnum {
+  R
+  RW
+}
+
+"""User Entity"""
+type User {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  name: String!
+  lastName: String!
+  email: String!
+  phone: String
+  lastLogin: DateTime
+  isRoot: Boolean!
+  roleId: ID!
+  roleInfo: Role
+}
+
+"""Login Response"""
+type LoginResponse {
+  status: StatusEnum!
+  message: String!
+  data: String
+}
+
+"""StatusEnum enum type"""
+enum StatusEnum {
+  OK
+  ERROR
+}
+
+"""User Response"""
+type UserResponse {
+  status: StatusEnum!
+  message: String!
+  data: User
+}
+
+"""Users Response paginated"""
+type UsersResponse {
+  data: [User!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Roles Response paginated"""
+type RolesResponse {
+  data: [Role!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Role Response"""
+type RoleResponse {
+  status: StatusEnum!
+  message: String!
+  data: Role
+}
+
+"""Get Pages"""
+type PagesResponse {
+  page: PagesEnum!
+  url: String!
+  name: String!
+}
+
+"""Stocks Response paginated"""
+type StocksResponse {
+  data: [Stock!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stock Response"""
+type StockResponse {
+  data: Stock
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stocks Response no pagianted"""
+type StocksMultipleResponse {
+  data: [Stock!]
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stocks history Response paginated"""
+type StocksHistoryResponse {
+  data: [StockHistory!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stock history Response"""
+type StockHistoryResponse {
+  data: StockHistory
+  status: StatusEnum!
+  message: String!
+}
+
+"""Warehouse Response paginated"""
+type WarehouseResponse {
+  data: [Warehouse!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Warehouse Response"""
+type WarehouseSingleResponse {
+  data: Warehouse
+  status: StatusEnum!
+  message: String!
+}
+
+type ErpOutOrderItem {
+  sku: String!
+  description: String!
+  qty: Float!
+  priceUnit: Float
+  discount: Float
+  total: Float
+  unitMeasure: String
+  unitBusiness: String
+  discountPercentage: Float
+}
+
+"""ERP Out Order system configuration"""
+type ErpOutOrder {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  externalId: String!
+  documentType: String!
+  rut: String
+  idFolio: String!
+  socialReason: String!
+  date: DateTime!
+  items: [ErpOutOrderItem!]!
+  externalWarehouse: String!
+  outInvoiceId: ID
+  assignedAt: DateTime
+}
+
+type ErpInPurchaseItem {
+  sku: String!
+  description: String!
+  qty: Float!
+  priceUnit: Float
+  discount: Float
+  total: Float
+  unitMeasure: String
+  unitBusiness: String
+  discountPercentage: Float
+}
+
+"""ERP In Purchase system configuration"""
+type ErpInPurchase {
+  status: Boolean!
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+  externalId: String!
+  documentType: String!
+  rut: String
+  idFolio: String!
+  socialReason: String!
+  date: DateTime!
+  items: [ErpInPurchaseItem!]!
+  stockReceptionId: ID
+  assignedAt: DateTime
+}
+
+"""Products Response paginated"""
+type ProductsResponse {
+  data: [Product!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Product Response"""
+type ProductResponse {
+  data: Product
+  status: StatusEnum!
+  message: String!
+}
+
+"""Product Response batch"""
+type ProductsBatchResponse {
+  data: [String!]
+  status: StatusEnum!
+  message: String!
+}
+
+"""OutInvoice Response paginated"""
+type OutInvoicesResponse {
+  data: [OutInvoice!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""OutInvoice Response"""
+type OutInvoiceResponse {
+  data: OutInvoice
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stock Reception Response paginated"""
+type StockReceptionsResponse {
+  data: [StockReception!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stock Reception Response Single Response"""
+type StockReceptionResponse {
+  data: StockReception
+  status: StatusEnum!
+  message: String!
+}
+
+"""OutInvoice Response paginated"""
+type InInvoicesResponse {
+  data: [InInvoice!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""OutInvoice Response"""
+type InInvoiceResponse {
+  data: InInvoice
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stock Movement Response paginated"""
+type StockMovementsResponse {
+  data: [StockMovement!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stock Movement Response Single Response"""
+type StockMovementResponse {
+  data: StockMovement
+  status: StatusEnum!
+  message: String!
+}
+
+"""Stock Movement Statistics"""
+type StockMovementStatistics {
+  totalMovements: Int!
+  completedMovements: Int!
+  pendingMovements: Int!
+  inProgressMovements: Int!
+  movementsByWarehouse: [WarehouseMovementStats!]!
+  movementsByMonth: [MonthlyMovementStats!]!
+  totalItemsMoved: Int!
+  averageItemsPerMovement: Float!
+}
+
+"""Warehouse Movement Statistics"""
+type WarehouseMovementStats {
+  warehouseName: String!
+  count: Int!
+  completed: Int!
+  pending: Int!
+}
+
+"""Monthly Movement Statistics"""
+type MonthlyMovementStats {
+  month: String!
+  count: Int!
+  completed: Int!
+}
+
+"""Stock Movement Statistics Response"""
+type StockMovementStatisticsResponse {
+  data: StockMovementStatistics
+  status: StatusEnum!
+  message: String!
+}
+
+"""ErpOutOrder Response paginated"""
+type ErpOutOrderResponse {
+  data: [ErpOutOrder!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""ErpOutOrder Response"""
+type ErpOutOrdersResponse {
+  data: ErpOutOrder
+  status: StatusEnum!
+  message: String!
+}
+
+"""ErpInPurchase Response paginated"""
+type ErpInPurchaseResponse {
+  data: [ErpInPurchase!]
+  totalPages: Int!
+  totalRecords: Int!
+  currentPage: Int!
+  rows: Int!
+  status: StatusEnum!
+  message: String!
+}
+
+"""ErpInPurchase Response"""
+type ErpInPurchasesResponse {
+  data: ErpInPurchase
+  status: StatusEnum!
+  message: String!
+}
+
+"""Kame Sale"""
+type KameSaleEntity {
+  IdVenta: Int
+  Documento: String
+  Rut: String
+  Sucursal: String
+  TipoDocumento: String
+  Folio: Int
+  RznSocial: String
+  Giro: String
+  Direccion: String
+  Ciudad: String
+  Comuna: String
+  Telefono: String
+  Email: String
+  Fecha: String
+  FormaPago: String
+  Descuento: Float
+  Total: Float
+  Bodega: String
+  Vendedor: String
+  Contacto: String
+  ListaPrecio: String
+}
+
+"""Kame Response"""
+type GetKameSaleResponse {
+  status: StatusEnum!
+  message: String!
+  data: KameSaleEntity
+}
+
+"""Kame Purchase"""
+type KamePurchaseEntity {
+  IdOrdenCompra: Int
+  Usuario: String
+  Documento: String
+  Rut: String
+  Sucursal: String
+  TipoDocumento: String
+  Folio: Int
+  RznSocial: String
+  Giro: String
+  Direccion: String
+  Ciudad: String
+  Comuna: String
+  Telefono: String
+  Email: String
+  Fecha: String
+  Comentario: String
+  FormaPago: String
+  Afecto: Float
+  Exento: Float
+  Descuento: Float
+  TipoImpto1: String
+  ValorImpto1: Float
+  Total: Float
+  IvanoRecuperable: String
+  Bodega: String
+  EsInventariable: String
+  Vendedor: String
+  CuentaEmpresaCliente: String
+  Recargo: Float
+  DocumentoTipoCompra: String
+  PorcDescuento: Float
+  PorcRecargo: Float
+  Contacto: String
+  ListaPrecio: String
+  FechaRecepcion: String
+  FormaCredito: String
+  FichaDireccion: String
+  UsaFormatoAgenteAduana: String
+  OtraMoneda: String
+}
+
+"""Kame Purchase Response"""
+type GetKamePurchaseResponse {
+  status: StatusEnum!
+  message: String!
+  data: KamePurchaseEntity
+}
+
+type CategoryEntity {
+  id: String!
+  name: String!
+  status: Boolean!
+  createdAt: String
+  updatedAt: String
+}
+
+type CategoryResponse {
+  success: Boolean!
+  message: String!
+  data: CategoryEntity
+}
+
+type CategoriesResponse {
+  success: Boolean!
+  message: String!
+  data: [CategoryEntity!]!
+  currentPage: Float!
+  totalPages: Float!
+  rows: Float!
+  total: Float!
+}
+
+type Query {
+  login(email: String!, password: String!): LoginResponse!
+  currentUser: UserResponse!
+
+  """Get users paginated"""
+  getUsers(paginationInput: PaginationInput!): UsersResponse!
+
+  """Get user by id"""
+  getUserById(id: ID!): UserResponse!
+
+  """Get roles paginated"""
+  getRoles(paginationInput: PaginationInput!): RolesResponse!
+
+  """Get role by id endpoint"""
+  getRoleById(id: ID!): RoleResponse!
+
+  """Get pages"""
+  getPages: [PagesResponse!]!
+
+  """Get Stocks from a warehouse"""
+  getStocks(getStockInput: GetStocksInput!): StocksResponse!
+
+  """Get Stocks History paginated"""
+  getStocksHistory(getStocksHistoryInput: GetStocksHistoryInput!): StocksHistoryResponse!
+
+  """Get warehouses"""
+  getWarehouses(paginationInput: PaginationInput!): WarehouseResponse!
+
+  """Get warehouse by id"""
+  getWarehouseById(id: ID!): WarehouseSingleResponse!
+
+  """Get Stock by id"""
+  getStockById(id: ID!): StockResponse!
+
+  """Get Stocks history by id"""
+  getStockHistoryById(id: ID!): StockHistoryResponse!
+
+  """Get Stocks by barcode"""
+  getStocksByBarcode(barcode: String!, warehouseId: ID): StocksMultipleResponse!
+
+  """Get Products"""
+  getProducts(paginationInput: PaginationInput!): ProductsResponse!
+
+  """Get Product by id"""
+  getProductById(id: ID!): ProductResponse!
+
+  """Get Out invoices"""
+  getOutInvoices(getOutInvoicesInput: PaginationInput!): OutInvoicesResponse!
+
+  """Get Product by id"""
+  getOutInvoiceById(id: ID!): OutInvoiceResponse!
+
+  """Get In invoices"""
+  getInInvoicess(getOutInvoicesInput: GetInInvoicesInput!): InInvoicesResponse!
+
+  """Get In Invoice by id"""
+  getInInvoiceById(id: ID!): InInvoiceResponse!
+
+  """Get In stock receptions"""
+  getStockReceptions(getStockReceptionsInput: PaginationInput!): StockReceptionsResponse!
+
+  """Get Stock Reception by id"""
+  getStockReceptionById(id: ID!): StockReceptionResponse!
+
+  """Get In stock movements"""
+  getStockMovements(getStockMovementsInput: PaginationInput!): StockMovementsResponse!
+
+  """Get Stock Movement by id"""
+  getStockMovementById(id: ID!): StockMovementResponse!
+
+  """Get Stock Movement statistics for dashboard"""
+  getStockMovementStatistics: StockMovementStatisticsResponse!
+
+  """Get ERP Out Orders paginated"""
+  getErpOutOrders(input: GetErpOutOrdersInput!): ErpOutOrderResponse!
+
+  """Get ERP Out Order by id"""
+  getErpOutOrderById(id: ID!): ErpOutOrdersResponse!
+
+  """Get Kame Sale"""
+  getKameSale(input: GetKameSaleInput!): GetKameSaleResponse!
+
+  """Get ERP In Purchase Orders paginated"""
+  getErpInPurchaseOrders(input: GetErpInPurchaseOrdersInput!): ErpInPurchaseResponse!
+
+  """Get ERP In Purchase by id"""
+  getErpInPurchaseById(id: ID!): ErpInPurchasesResponse!
+
+  """Get Kame Purchase"""
+  getKamePurchase(input: GetKamePurchaseInput!): GetKamePurchaseResponse!
+
+  """Get categories paginated"""
+  getCategories(paginationInput: PaginationInput!): CategoriesResponse!
+
+  """Get all categories"""
+  getAllCategories: CategoriesResponse!
+
+  """Get category by id"""
+  getCategoryById(id: ID!): CategoryResponse!
+}
+
+input PaginationInput {
+  page: Float = 1
+  rows: Float = 10
+  filter: String
+  sortBy: String
+  sortOrder: SortOrderEnum
+}
+
+"""SortOrderEnum enum type"""
+enum SortOrderEnum {
+  ASC
+  DESC
+}
+
+input GetStocksInput {
+  page: Float = 1
+  rows: Float = 10
+  filter: String
+  sortBy: String
+  sortOrder: SortOrderEnum
+  warehouseId: ID
+}
+
+input GetStocksHistoryInput {
+  page: Float = 1
+  rows: Float = 10
+  filter: String
+  sortBy: String
+  sortOrder: SortOrderEnum
+  stockId: ID
+}
+
+input GetInInvoicesInput {
+  page: Float = 1
+  rows: Float = 10
+  filter: String
+  sortBy: String
+  sortOrder: SortOrderEnum
+  statusInvoices: [InInvoiceStatusEnum!]!
+}
+
+"""InInvoiceStatusEnum enum type"""
+enum InInvoiceStatusEnum {
+  STOCK_ADDED
+  STOCK_NOT_ADDED
+  PROCESS_STARTED
+  PROCESS_NOT_STARTED
+  READY_TO_ADD
+  NOT_READY_TO_ADD
+}
+
+input GetErpOutOrdersInput {
+  page: Float = 1
+  rows: Float = 10
+  filter: String
+  sortBy: String
+  sortOrder: SortOrderEnum
+}
+
+input GetKameSaleInput {
+  idSale: String!
+}
+
+input GetErpInPurchaseOrdersInput {
+  page: Int! = 1
+  rows: Int! = 10
+  filter: String
+}
+
+input GetKamePurchaseInput {
+  idPurchase: String!
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): UserResponse!
+  updateUser(updateUserInput: UpdateUserInput!): UserResponse!
+
+  """Soft delete user by setting status to false"""
+  deleteUser(id: ID!): UserResponse!
+  createRole(createRoleInput: CreateRoleInput!): RoleResponse!
+  updateRole(updateRoleInput: UpdateRoleInput!): RoleResponse!
+
+  """Discount stock from out invoice"""
+  discountStockFromOutInvoice(outInvoiceId: ID!): StockResponse!
+
+  """sync stock from out invoice"""
+  syncStockBsale(stockId: ID!): StockResponse!
+
+  """add stock from stock reception"""
+  addStockFromStockReception(stockReceptionId: ID!): StockResponse!
+
+  """add stock from stock movement"""
+  addStockFromStockMovement(stockMovementId: ID!): StockResponse!
+
+  """Create a new warehouse and initialize stocks for all existing products"""
+  createWarehouse(createWarehouseInput: CreateWarehouseInput!): WarehouseSingleResponse!
+
+  """Update an existing warehouse"""
+  updateWarehouse(id: ID!, updateWarehouseInput: UpdateWarehouseInput!): WarehouseSingleResponse!
+
+  """create product"""
+  createProduct(createProductInput: CreateProductInput!): ProductResponse!
+
+  """create product batch"""
+  createProductsBatch(createProductsBatchInput: CreateProductsBatchInput!): ProductsBatchResponse!
+
+  """
+  Update product (only externalVariantId, dimensions, description and title)
+  """
+  updateProduct(id: ID!, updateProductInput: UpdateProductInput!): ProductResponse!
+  addItemsBarcodeOfOutInvoice(outInvoiceInput: AddBarcodesOutInvoiceDto!): OutInvoiceResponse!
+  removeItemBarcodesOfOutInvoice(outInvoiceInput: RemoveBarcodesOutInvoiceDto!): OutInvoiceResponse!
+
+  """Add batch origin to out invoice"""
+  addBatchOriginToOutInvoice(addBatchOriginInput: AddBatchOriginToOutInvoiceInput!): OutInvoiceResponse!
+
+  """Remove batch origin from out invoice"""
+  removeBatchOriginFromOutInvoice(removeBatchOriginInput: RemoveBatchOriginFromOutInvoiceInput!): OutInvoiceResponse!
+  createOutInvoice(createOutInvoiceInput: CreateOutInvoiceInput!): OutInvoiceResponse!
+  createStockReception(createStockReceptionInput: CreateStockReceptionInput!): StockReceptionResponse!
+  addItemsBarcodeOfStockReception(stockReceptionInput: AddBarcodeStockReceptionDto!): StockReceptionResponse!
+  removeItemBarcodesOfStockReception(stockReceptionInput: RemoveBarcodeStockReceptionDto!): StockReceptionResponse!
+  addBatchBarcodeOfStockReception(stockReceptionInput: AddBatchBarcodeDto!): StockReceptionResponse!
+  removeBatchBarcodeOfStockReception(stockReceptionInput: RemoveBatchBarcodeDto!): StockReceptionResponse!
+  createStockMovement(createStockMovementInput: CreateStockMovementInput!): StockMovementResponse!
+
+  """Add barcodes to stock movement"""
+  addCodebarStockMovement(addBarcodesInput: AddBarcodesStockMovementDto!): StockMovementResponse!
+
+  """Remove barcodes from stock movement"""
+  removeCodebarFromStockMovement(removeBarcodesInput: RemoveBarcodesStockMovementDto!): StockMovementResponse!
+
+  """Add batch origin to stock movement"""
+  addBatchOriginToStockMovement(addBatchOriginInput: AddBatchOriginToStockMovementDto!): StockMovementResponse!
+
+  """Remove batch origin from stock movement"""
+  removeBatchOriginFromStockMovement(removeBatchOriginInput: RemoveBatchOriginFromStockMovementDto!): StockMovementResponse!
+
+  """Asignar una factura de salida a un ERP Out Order"""
+  assignOutInvoiceToErpOutOrder(input: AssignOutInvoiceInput!): ErpOutOrdersResponse!
+
+  """Create ERP Out Order"""
+  createErpOutOrder(input: GetKameSaleInput!): ErpOutOrdersResponse!
+
+  """Asignar una recepción de stock a un ERP In Purchase"""
+  assignStockReceptionToErpInPurchase(input: AssignStockReceptionInput!): ErpInPurchasesResponse!
+
+  """Create ERP In Purchase"""
+  createErpInPurchase(input: GetKamePurchaseInput!): ErpInPurchasesResponse!
+
+  """Create category"""
+  createCategory(createCategoryInput: CreateCategoryInput!): CategoryResponse!
+
+  """Update category"""
+  updateCategory(id: ID!, updateCategoryInput: UpdateCategoryInput!): CategoryResponse!
+
+  """Delete category"""
+  deleteCategory(id: ID!): CategoryResponse!
+}
+
+input CreateUserInput {
+  email: String!
+  password: String!
+  name: String!
+  lastName: String!
+  roleId: ID!
+  phone: String
+  isRoot: Boolean!
+  status: Boolean!
+}
+
+input UpdateUserInput {
+  id: ID!
+  password: String
+  name: String
+  lastName: String
+  roleId: ID
+  phone: String
+  isRoot: Boolean
+  status: Boolean
+}
+
+input CreateRoleInput {
+  name: String!
+  code: String!
+  description: String
+  pages: [PagesInput!]!
+  modules: [ModulesInput!]!
+  status: Boolean!
+}
+
+input PagesInput {
+  url: String!
+  page: PagesEnum!
+}
+
+input ModulesInput {
+  module: ModuleEnum!
+  permission: PermissionEnum!
+}
+
+input UpdateRoleInput {
+  id: ID!
+  name: String
+  code: String
+  description: String
+  pages: [PagesInput!]
+  modules: [ModulesInput!]
+  status: Boolean
+}
+
+input CreateWarehouseInput {
+  name: String!
+  code: String
+  officeId: String
+  warehouseType: WarehouseTypeEnum
+  status: Boolean
+}
+
+input UpdateWarehouseInput {
+  name: String
+  code: String
+  officeId: String
+  warehouseType: WarehouseTypeEnum
+  status: Boolean
+}
+
+input CreateProductInput {
+  description: String
+  code: String!
+  barcode: String
+  productTitle: String
+  productType: ProductTypeEnum!
+  barcodeMandatory: Boolean!
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  defaultBatchHeight: Float
+  defaultBatchLength: Float
+  defaultBatchWidth: Float
+  defaultBatchWeight: Float
+  externalVariantId: String
+  category: String
+}
+
+input CreateProductsBatchInput {
+  products: [CreateProductInput!]!
+}
+
+input UpdateProductInput {
+  externalVariantId: String
+  productTitle: String
+  description: String
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  defaultBatchHeight: Float
+  defaultBatchLength: Float
+  defaultBatchWidth: Float
+  defaultBatchWeight: Float
+  category: String
+  status: Boolean
+}
+
+input AddBarcodesOutInvoiceDto {
+  id: ID!
+  items: [AddBarcodesOutInvoiceItemInput!]!
+}
+
+input AddBarcodesOutInvoiceItemInput {
+  id: ID!
+  stockId: ID!
+  barCodes: [String!]!
+}
+
+input RemoveBarcodesOutInvoiceDto {
+  id: ID!
+  items: [RemoveBarcodesOutInvoiceItemInput!]!
+}
+
+input RemoveBarcodesOutInvoiceItemInput {
+  id: ID!
+  stockId: ID!
+  barCodes: [String!]!
+}
+
+input AddBatchOriginToOutInvoiceInput {
+  id: ID!
+  items: [OutInvoiceBatchOriginItemInput!]!
+}
+
+input OutInvoiceBatchOriginItemInput {
+  itemId: ID!
+  stockId: ID!
+  batchIdOrigin: ID!
+  stockQty: Int!
+  width: Float!
+  length: Float!
+  height: Float!
+  weight: Float!
+}
+
+input RemoveBatchOriginFromOutInvoiceInput {
+  id: ID!
+  items: [OutInvoiceRemoveBatchOriginItemInput!]!
+}
+
+input OutInvoiceRemoveBatchOriginItemInput {
+  itemId: ID!
+  stockId: ID!
+}
+
+input CreateOutInvoiceInput {
+  externalId: String
+  items: [ItemOutInvoiceInput!]!
+  warehouseId: ID!
+}
+
+input ItemOutInvoiceInput {
+  stockId: ID!
+  sku: String!
+  stockQty: Float!
+  stockBarcodes: [String!]!
+  productType: ProductTypeEnum!
+  barcodeMandatory: Boolean!
+  width: Float
+  length: Float
+  height: Float
+  weight: Float
+  movementType: OutInvoiceMovementTypeEnum!
+  batchId: ID
+}
+
+input CreateStockReceptionInput {
+  externalId: String
+  items: [CreateStockReceptionItemsInput!]!
+  warehouseId: ID!
+}
+
+input CreateStockReceptionItemsInput {
+  stockId: ID
+  productId: ID
+  sku: String!
+  stockQty: Float!
+  stockBarcodes: [String!]!
+  batchBarcode: String
+  height: Float
+  length: Float
+  width: Float
+  weight: Float
+  isReadyToAddedProcess: Boolean!
+  productType: ProductTypeEnum!
+}
+
+input AddBarcodeStockReceptionDto {
+  id: ID!
+  items: [ItemStockReceptionDto!]!
+}
+
+input ItemStockReceptionDto {
+  id: ID!
+  stockId: ID!
+  barCodes: [String!]!
+}
+
+input RemoveBarcodeStockReceptionDto {
+  id: ID!
+  items: [ItemRemoveBarcodesDto!]!
+}
+
+input ItemRemoveBarcodesDto {
+  id: ID!
+  stockId: ID!
+  barCodes: [String!]!
+}
+
+input AddBatchBarcodeDto {
+  id: ID!
+  items: [BatchBarcodeItemDto!]!
+}
+
+input BatchBarcodeItemDto {
+  stockId: ID!
+  id: ID!
+  batchBarcode: String!
+}
+
+input RemoveBatchBarcodeDto {
+  id: ID!
+  barcodes: [String!]!
+}
+
+input CreateStockMovementInput {
+  items: [CreateStockMovementItemsInput!]!
+  warehouseOriginId: ID!
+  warehouseDestinationId: ID!
+}
+
+input CreateStockMovementItemsInput {
+  stockId: ID!
+  sku: String!
+  stockQty: Float!
+
+  """Batch id origin"""
+  batchIdOrigin: ID
+
+  """Batch id destination"""
+  batchIdDestination: ID
+  movementOperation: MovementOperationEnum!
+  length: Float
+  width: Float
+  weight: Float
+  productType: ProductTypeEnum!
+  barcodeMandatory: Boolean!
+}
+
+input AddBarcodesStockMovementDto {
+  id: ID!
+  items: [AddBarcodeItemStockMovementInput!]!
+}
+
+input AddBarcodeItemStockMovementInput {
+  id: ID!
+  stockId: ID!
+  barCodes: [String!]!
+}
+
+input RemoveBarcodesStockMovementDto {
+  id: ID!
+  items: [RemoveBarcodeItemStockMovementInput!]!
+}
+
+input RemoveBarcodeItemStockMovementInput {
+  id: ID!
+  stockId: ID!
+  barCodes: [String!]!
+}
+
+input AddBatchOriginToStockMovementDto {
+  id: ID!
+  items: [BatchOriginItemInput!]!
+}
+
+input BatchOriginItemInput {
+  itemId: ID!
+  stockId: ID!
+  batchIdOrigin: ID!
+}
+
+input RemoveBatchOriginFromStockMovementDto {
+  id: ID!
+  items: [RemoveBatchOriginItemInput!]!
+}
+
+input RemoveBatchOriginItemInput {
+  itemId: ID!
+}
+
+input AssignOutInvoiceInput {
+  """ID del ErpOutOrder"""
+  erpOutOrderId: ID!
+
+  """ID del OutInvoice a asignar"""
+  outInvoiceId: ID!
+}
+
+input AssignStockReceptionInput {
+  """ID del ErpInPurchase"""
+  erpInPurchaseId: ID!
+
+  """ID del StockReception a asignar"""
+  stockReceptionId: ID!
+}
+
+input CreateCategoryInput {
+  name: String!
+}
+
+input UpdateCategoryInput {
+  name: String!
+}

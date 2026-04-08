@@ -1,0 +1,142 @@
+// =============================================================================
+// MIXINS - Reusable Style Patterns
+// =============================================================================
+
+@use 'variables' as *;
+
+// -----------------------------------------------------------------------------
+// Flexbox Utilities
+// -----------------------------------------------------------------------------
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin flex-center {
+  @include flex(row, center, center);
+}
+
+@mixin flex-between {
+  @include flex(row, space-between, center);
+}
+
+// -----------------------------------------------------------------------------
+// Responsive Breakpoints
+// -----------------------------------------------------------------------------
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  }
+  @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  }
+  @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  }
+  @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+  @else if $breakpoint == 2xl {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+@mixin heading($size: 2xl) {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-gray-900);
+  
+  @if $size == xs {
+    font-size: var(--font-size-xs);
+  }
+  @else if $size == sm {
+    font-size: var(--font-size-sm);
+  }
+  @else if $size == base {
+    font-size: var(--font-size-base);
+  }
+  @else if $size == lg {
+    font-size: var(--font-size-lg);
+  }
+  @else if $size == xl {
+    font-size: var(--font-size-xl);
+  }
+  @else if $size == 2xl {
+    font-size: var(--font-size-2xl);
+  }
+  @else if $size == 3xl {
+    font-size: var(--font-size-3xl);
+  }
+  @else if $size == 4xl {
+    font-size: var(--font-size-4xl);
+  }
+  @else if $size == 5xl {
+    font-size: var(--font-size-5xl);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Card/Container
+// -----------------------------------------------------------------------------
+@mixin card($padding: var(--spacing-lg), $shadow: var(--shadow-md)) {
+  background: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  padding: $padding;
+  box-shadow: $shadow;
+}
+
+// -----------------------------------------------------------------------------
+// Button Base
+// -----------------------------------------------------------------------------
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Utilities
+// -----------------------------------------------------------------------------
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

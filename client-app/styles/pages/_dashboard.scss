@@ -1,0 +1,146 @@
+// =============================================================================
+// DASHBOARD PAGE STYLES
+// Executive dashboard layout with professional cards
+// =============================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.dashboard {
+  padding: var(--spacing-2xl);
+  background-color: #f9fafb;
+  min-height: 100vh;
+
+  &__header {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    svg {
+      width: 28px;
+      height: 28px;
+      color: #1e4d9f;
+    }
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-sm);
+    color: #6b7280;
+  }
+
+  // Metrics grid (top KPI cards)
+  &__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  // Main content grid
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  &__col-6 {
+    grid-column: span 6;
+  }
+
+  &__col-12 {
+    grid-column: span 12;
+  }
+
+  // Summary section (bottom stats)
+  &__summary {
+    background: var(--color-white);
+    border-radius: 12px;
+    padding: var(--spacing-xl);
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  &__summary-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  &__summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-2xl);
+  }
+
+  &__summary-item {
+    text-align: center;
+    padding: var(--spacing-md);
+    border-right: 1px solid #f3f4f6;
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  &__summary-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-gray-900);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  &__summary-label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .dashboard {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__col-6,
+    &__col-12 {
+      grid-column: span 1;
+    }
+
+    &__summary-item {
+      border-right: none;
+      border-bottom: 1px solid #f3f4f6;
+      padding-bottom: var(--spacing-lg);
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: var(--spacing-md);
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .dashboard {
+    padding: var(--spacing-lg);
+
+    &__metrics {
+      grid-template-columns: 1fr;
+    }
+
+    &__summary-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

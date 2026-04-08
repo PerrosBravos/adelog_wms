@@ -1,0 +1,166 @@
+// =============================================================================
+// PRODUCT DETAIL COMPONENT
+// Styles for the product detail modal/view
+// =============================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.product-detail {
+  padding: 8px 0;
+
+  // Section styling
+  &__section {
+    margin-bottom: 2rem;
+
+    &:last-child {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #111827; // gray-900
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e5e7eb; // gray-200
+  }
+
+  // Grid layout
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &--3-cols {
+        @media (min-width: $breakpoint-md) {
+          grid-template-columns: repeat(3, 1fr);
+        }
+    }
+  }
+
+  // Individual item (Label + Value)
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    &--full-width {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280; // gray-500
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+
+  &__value {
+    font-size: 1rem;
+    color: #111827; // gray-900
+    font-weight: 400;
+
+    &--mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      background: #f9fafb;
+      padding: 0.125rem 0.375rem;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    &--active {
+        color: #059669; // green-600
+        font-weight: 500;
+    }
+
+    &--inactive {
+        color: #dc2626; // red-600
+        font-weight: 500;
+    }
+  }
+
+  // Badges
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+
+    &--blue {
+      background-color: #dbeafe; // blue-100
+      color: #1e40af; // blue-800
+    }
+
+    &--amber {
+      background-color: #fef3c7; // amber-100
+      color: #92400e; // amber-800
+    }
+
+    &--gray {
+      background-color: #f3f4f6; // gray-100
+      color: #374151; // gray-800
+    }
+  }
+
+  // Dimension Boxes
+  &__box {
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+
+    &--gray {
+      background-color: #f9fafb; // gray-50
+      border-color: #f3f4f6; // gray-100
+    }
+
+    &--amber {
+      background-color: #fffbeb; // amber-50
+      border-color: #fef3c7; // amber-100
+    }
+  }
+
+  &__box-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    &--gray { color: #374151; }
+    &--amber { color: #92400e; }
+  }
+
+  &__box-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1.5rem;
+  }
+
+  // Footer Actions
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f3f4f6;
+  }
+}

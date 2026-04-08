@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-zona-portatil-prod-deployment
+  namespace: zona-portatil
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend-zona-portatil-prod
+  template:
+    metadata:
+      labels:
+        app: backend-zona-portatil-prod
+    spec:
+      imagePullSecrets:
+      - name: dockerhub-secret
+      containers: 
+      - name: backend-zona-portatil-prod
+        image: proactivess/backend-zona-portatil-prod:latest
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "500Mi"
+            cpu: "900m"
+        env:
+          - name: NODE_ENV
+            value: 'production'
+          - name: PORT
+            value: '3000'
+          - name: JWT_KEY
+            valueFrom: 
+              secretKeyRef:
+                name: config-secrets
+                key: jwt_key
+          - name: MONGO_URL
+            valueFrom: 
+              secretKeyRef:
+                name: config-secrets
+                key: databaseurl
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-zona-portatil-prod-service
+  namespace: zona-portatil
+spec:
+  selector:
+    app: backend-zona-portatil-prod
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000

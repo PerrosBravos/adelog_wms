@@ -1,0 +1,565 @@
+// =============================================================================
+// CARD COMPONENTS - Enhanced Professional Design
+// Executive-style cards with clear visual hierarchy
+// =============================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// =============================================================================
+// BASE CARD
+// =============================================================================
+
+.card {
+  background: var(--color-white);
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+  }
+
+  &__header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-bottom: 1px solid #f3f4f6;
+    background: linear-gradient(to bottom, #ffffff, #fafafa);
+  }
+
+  &__title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  &__body {
+    padding: var(--spacing-xl);
+  }
+
+  &__footer {
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-top: 1px solid #f3f4f6;
+    background-color: #fafafa;
+  }
+
+  // Card variants
+  &--bordered {
+    border: 2px solid var(--color-gray-200);
+  }
+
+  &--elevated {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: none;
+  }
+
+  &--flat {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+  }
+}
+
+// =============================================================================
+// METRIC/STAT CARD (for dashboard KPIs)
+// =============================================================================
+
+.metric-card {
+  background: var(--color-white);
+  border-radius: 12px;
+  padding: var(--spacing-xl);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  // Accent bar on top
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1e4d9f, #3b82f6);
+  }
+
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
+    border-color: #d1d5db;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+  }
+
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  &__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    color: #1e4d9f;
+    font-size: 20px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  &__value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-gray-900);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  &__change {
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &--positive {
+      color: #16a34a;
+    }
+
+    &--negative {
+      color: #dc2626;
+    }
+
+    &--neutral {
+      color: #6b7280;
+    }
+  }
+
+  // Status variants
+  &--success {
+    &::before {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+    }
+
+    .metric-card__icon {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      color: #16a34a;
+    }
+  }
+
+  &--warning {
+    &::before {
+      background: linear-gradient(90deg, #eab308, #fbbf24);
+    }
+
+    .metric-card__icon {
+      background: linear-gradient(135deg, #fef9c3, #fef08a);
+      color: #ca8a04;
+    }
+  }
+
+  &--danger {
+    &::before {
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+    }
+
+    .metric-card__icon {
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      color: #dc2626;
+    }
+  }
+
+  &--info {
+    &::before {
+      background: linear-gradient(90deg, #1e4d9f, #3b82f6);
+    }
+
+    .metric-card__icon {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1e40af;
+    }
+  }
+}
+
+// =============================================================================
+// SUMMARY CARD (for grouped data)
+// =============================================================================
+
+.summary-card {
+  background: var(--color-white);
+  border-radius: 12px;
+  padding: var(--spacing-xl);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+
+  &__title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    svg {
+      width: 20px;
+      height: 20px;
+      color: #6b7280;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--spacing-xl);
+  }
+
+  &__item {
+    text-align: center;
+  }
+
+  &__item-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-gray-900);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  &__item-label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+}
+
+// =============================================================================
+// LIST CARD (for warehouse/movement lists)
+// =============================================================================
+
+.list-card {
+  background: var(--color-white);
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  &__header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: linear-gradient(to bottom, #ffffff, #fafafa);
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  &__title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-900);
+    margin: 0;
+  }
+
+  &__body {
+    padding: 0;
+  }
+
+  &__item {
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #fafafa;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__item-title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-gray-900);
+    margin-bottom: 2px;
+  }
+
+  &__item-subtitle {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  &__item-value {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+
+    &--success {
+      color: #16a34a;
+    }
+
+    &--warning {
+      color: #eab308;
+    }
+
+    &--danger {
+      color: #dc2626;
+    }
+
+    &--neutral {
+      color: #6b7280;
+    }
+  }
+
+  &__item-meta {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+}
+
+// =============================================================================
+// ENTITY CARD (Warehouses, Products, etc.)
+// =============================================================================
+
+.entity-card {
+    background: var(--color-white);
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative; 
+    height: 100%;
+    
+    // Override Header/Body separation, use main content area
+    &__content {
+        padding: 1rem;
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        align-items: flex-start;
+        flex-grow: 1;
+    }
+
+    &__status-toggle {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        z-index: 10;
+        transform: scale(0.75);
+    }
+
+    &__icon-wrap {
+        flex-shrink: 0;
+        padding-top: 0.25rem; // Align with title
+    }
+
+    &__icon-container {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4b5563;
+        transition: transform 0.3s ease;
+
+        svg, img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+    }
+
+    &:hover &__icon-container {
+        transform: scale(1.05);
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    &__details {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0; // Truncate text
+    }
+
+    &__title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 0;
+        line-height: 1.2;
+        padding-right: 2rem; // Space for toggle
+    }
+
+    &__meta-row {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    &__meta-label {
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    &__meta-value {
+        color: #374151;
+        font-weight: 500;
+    }
+
+    &__badge-row {
+        margin-top: 0.25rem;
+    }
+
+    &__footer {
+        padding: 0.75rem 1rem;
+        background: #f9fafb;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    &__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    &__link {
+        width: 100%;
+        display: block;
+    }
+
+    // Button overrides to ensure they match desired "solid" look
+    &__action-btn {
+        width: 100%;
+        height: 36px !important;
+        min-height: 36px !important;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        
+        // Force colors if classes aren't enough (HeroUI might interfere)
+        &.btn--primary {
+            background: linear-gradient(135deg, #1e4d9f, #163a75) !important;
+            color: white !important;
+            border: none !important;
+            box-shadow: 0 2px 4px rgba(30, 77, 159, 0.2) !important;
+        }
+
+        &.btn--secondary {
+            background: linear-gradient(135deg, #f9a825, #f57f17) !important; // Orange/Yellowish
+            color: #1f2937 !important;
+            border: none !important;
+             box-shadow: 0 2px 4px rgba(249, 168, 37, 0.2) !important;
+        }
+        
+        &:hover {
+             transform: translateY(-1px);
+             filter: brightness(110%);
+        }
+    }
+
+    &__badge {
+         display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        line-height: 1;
+
+        &--success { background-color: #dcfce7; color: #166534; }
+        &--warning { background-color: #fef9c3; color: #854d0e; }
+        &--danger { background-color: #fee2e2; color: #991b1b; }
+        &--info { background-color: #dbeafe; color: #1e40af; }
+        &--neutral { background-color: #f3f4f6; color: #374151; }
+    }
+}
+
+// =============================================================================
+// GRID LAYOUTS
+// =============================================================================
+
+.warehouses-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+
+    @media (min-width: $breakpoint-md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $breakpoint-lg) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: $breakpoint-xl) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.warehouse-card-skeleton {
+    width: 100%;
+    height: 300px;
+    background-color: #f3f4f6;
+    border-radius: 12px;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+}
+
+// =============================================================================
+// RESPONSIVE DESIGN
+// =============================================================================
+
+@media (max-width: $breakpoint-md) {
+  .metric-card {
+    &__value {
+      font-size: 28px;
+    }
+  }
+
+  .summary-card__grid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: var(--spacing-md);
+  }
+}

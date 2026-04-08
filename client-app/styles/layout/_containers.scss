@@ -1,0 +1,104 @@
+// =============================================================================
+// CONTAINERS & LAYOUT
+// =============================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Main layout wrapper (with sidebar)
+.layout {
+  display: flex;
+  min-height: 100vh;
+  
+  &__sidebar {
+    flex-shrink: 0;
+  }
+  
+  &__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--sidebar-collapsed-width);
+    transition: margin-left var(--transition-normal);
+    
+    &--expanded {
+      margin-left: var(--sidebar-width);
+    }
+    
+    @media (max-width: $breakpoint-lg) {
+      margin-left: 0;
+    }
+  }
+  
+  &__content {
+    flex: 1;
+    padding: var(--spacing-xl);
+    background-color: var(--color-gray-50);
+    
+    @media (max-width: $breakpoint-md) {
+      padding: var(--spacing-md);
+    }
+  }
+}
+
+// Container
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  
+  &--narrow {
+    max-width: 960px;
+  }
+  
+  &--wide {
+    max-width: 100%;
+  }
+  
+  &--fluid {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+// Grid system
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  
+  &--cols-1 { grid-template-columns: 1fr; }
+  &--cols-2 { grid-template-columns: repeat(2, 1fr); }
+  &--cols-3 { grid-template-columns: repeat(3, 1fr); }
+  &--cols-4 { grid-template-columns: repeat(4, 1fr); }
+  
+  // Responsive
+  @media (max-width: $breakpoint-lg) {
+    &--cols-4,
+    &--cols-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: $breakpoint-md) {
+    &--cols-4,
+    &--cols-3,
+    &--cols-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// Flexbox utilities
+.flex {
+  display: flex;
+  
+  &--center { @include flex-center; }
+  &--between { @include flex-between; }
+  &--col { flex-direction: column; }
+  &--wrap { flex-wrap: wrap; }
+  
+  &--gap-sm { gap: var(--spacing-sm); }
+  &--gap-md { gap: var(--spacing-md); }
+  &--gap-lg { gap: var(--spacing-lg); }
+}

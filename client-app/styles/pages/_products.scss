@@ -1,0 +1,105 @@
+// =============================================================================
+// PRODUCTS PAGE
+// =============================================================================
+
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.products-page {
+  padding: 24px;
+  
+  &__header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    gap: 16px;
+
+    @include respond-to(md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__title-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-gray-800, #1f2937);
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: var(--color-gray-500, #6b7280);
+    margin: 4px 0 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    
+    @include respond-to(md) {
+      width: auto;
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Toolbar
+.products-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+
+  @include respond-to(md) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__search {
+    width: 100%;
+    
+    @include respond-to(md) {
+      max-width: 400px;
+    }
+
+    &-wrapper {
+      position: relative;
+      width: 100%;
+      
+      .form__input {
+        padding-left: 40px;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+
+    @include respond-to(sm) {
+        flex-direction: row;
+        width: auto;
+    }
+
+    @include respond-to(md) {
+      align-items: center;
+    }
+  }
+}

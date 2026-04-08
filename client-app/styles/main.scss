@@ -1,0 +1,38 @@
+// =============================================================================
+// MAIN STYLESHEET
+// =============================================================================
+// Using modern @use syntax instead of deprecated @import
+
+// Abstracts (no output)
+@use 'abstracts/variables';
+@use 'abstracts/mixins';
+
+// Base styles
+@use 'base/base';
+
+// Components
+@use 'components/buttons';
+@use 'components/custom-components';
+@use 'components/forms';
+@use 'components/cards';
+@use 'components/tables';
+@use 'components/toasts';
+@use 'components/modals';
+@use 'components/product-detail';
+@use 'components/drawers';
+@use 'components/categories-manager';
+@use 'components/product-upload';
+// New Addition:
+@use 'components/forms/execute-stock-movement';
+
+// Layout
+@use 'layout/sidebar';
+@use 'layout/header';
+@use 'layout/containers';
+@use 'pages/auth';
+@use 'pages/dashboard';
+@use 'pages/products';
+
+// Themes (optional overrides)
+// Uncomment to apply custom theme
+// @use 'themes/custom';

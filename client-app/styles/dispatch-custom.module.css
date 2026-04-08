@@ -1,0 +1,68 @@
+/* CSS for RegisterOutInvoiceForm Buttons and Progress */
+
+/* Action Buttons */
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-action-primary {
+    background-color: #f3f4f6;
+    /* Light gray to look clean */
+    color: #374151;
+}
+
+.btn-action-primary:hover {
+    background-color: #e5e7eb;
+}
+
+.btn-action-warning {
+    background-color: #fef3c7;
+    /* Light amber */
+    color: #92400e;
+}
+
+.btn-action-warning:hover {
+    background-color: #fde68a;
+}
+
+/* Main Button "Descontar Stock" */
+.btn-main {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-main:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-main:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Circular Progress Track Fix */
+.progress-track-style {
+    stroke: #e5e7eb !important;
+    /* Gray-200 */
+}

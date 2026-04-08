@@ -1,0 +1,57 @@
+name: Deploy frontend service
+on:
+  push:
+    branches: 
+      - develop
+      - master
+    paths:
+      - 'client-app/**'
+jobs:
+  deploy-develop:
+    if: contains(github.ref, 'develop')
+    runs-on: ubuntu-latest
+    steps:
+    - name: check out repo 
+      uses: actions/checkout@v3
+    - name: build and push Docker image
+      env:
+        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+        # IMAGE_TAG: ${{ github.sha }}
+      run: |
+        cd client-app && docker build . --file Dockerfile.dev --tag proactivess/frontend-zona-portatil-dev:latest
+        docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+        docker push proactivess/frontend-zona-portatil-dev:latest
+    - name: Install doctl
+      uses: digitalocean/action-doctl@v2
+      with:
+        token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+    - name: Save DigitalOcean kubeconfig
+      run: doctl kubernetes cluster kubeconfig save k8s-ocms
+    - name: restart deploy
+      run: kubectl rollout restart deployment -n default frontend-zona-portatil-dev-deployment
+  deploy-production:
+    if: contains(github.ref, 'master')
+    runs-on: ubuntu-latest
+    steps:
+    - name: check out repo 
+      uses: actions/checkout@v3
+    - name: build and push Docker image
+      env:
+        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+        IMAGE_TAG: ${{ github.sha }}
+      run: |
+        cd client-app && docker build -t proactivess/frontend-zona-portatil-prod:$IMAGE_TAG . --file Dockerfile
+        docker tag proactivess/frontend-zona-portatil-prod:$IMAGE_TAG proactivess/frontend-zona-portatil-prod:latest
+        docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+        docker push proactivess/frontend-zona-portatil-prod:$IMAGE_TAG
+        docker push proactivess/frontend-zona-portatil-prod:latest
+    - name: Install doctl
+      uses: digitalocean/action-doctl@v2
+      with:
+        token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN_PROD }}
+    - name: Save DigitalOcean kubeconfig
+      run: doctl kubernetes cluster kubeconfig save k8s-1-28-2-do-0-nyc1-zona-portatil
+    - name: restart deploy
+      run: kubectl rollout restart deployment -n zona-portatil frontend-zona-portatil-prod-deployment
